@@ -1,406 +1,407 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="VisualPrompt — make AI pictures the way you actually pictured them. Place objects, frame the camera, describe the vibe. No prompt-engineering required." />
-  <meta property="og:title" content="VisualPrompt — make AI pictures the way you actually pictured them" />
-  <meta property="og:description" content="The bridge between AI image generation and people who don't speak AI. Place. Frame. Describe. Done." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://visualprompt.io/" />
-  <title>VisualPrompt — make AI pictures the way you actually pictured them</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VisualPrompt: show the AI what you mean</title>
+<meta name="description" content="Place things on a 3D stage, frame the shot, write one sentence. VisualPrompt paints the picture with everything roughly where you put it. Invite-only for now.">
+<link rel="canonical" href="https://visualprompt.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VisualPrompt">
+<meta property="og:url" content="https://visualprompt.io/">
+<meta property="og:title" content="VisualPrompt: show the AI what you mean">
+<meta property="og:description" content="Place things on a 3D stage, frame the shot, write one sentence. VisualPrompt paints the picture with everything roughly where you put it. Invite-only for now.">
+<meta property="og:image" content="https://visualprompt.io/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VisualPrompt: Show the AI what you mean. A stage of fifteen spheres and the town square rendered from it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/stage.css">
+<script>document.documentElement.classList.replace("no-js", "js");</script>
+<script src="/js/site.js" defer></script>
+<script type="module" src="/js/stage.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="wordmark site-home" href="/" aria-label="VisualPrompt home"><span class="wordmark-mark" aria-hidden="true"></span>VisualPrompt</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="btn btn--ghost" href="/#pricing">Pricing</a>
+      <a class="btn btn--ghost" href="https://app.visualprompt.io/">Sign in</a>
+    </nav>
+  </div>
+</header>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="#top" aria-label="VisualPrompt — home">
-        <span class="logo-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2.5" y="2.5" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
-            <rect x="8.5" y="8.5" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
-          </svg>
-        </span>
-        <span class="logo-word">visual<span class="logo-em">prompt</span></span>
-      </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="#problem">Why</a>
-        <a href="#bridge">The bridge</a>
-        <a href="#how">How it works</a>
-        <a href="#for-you">For you?</a>
-        <a class="btn btn-primary" href="https://app.visualprompt.io/">Open the editor →</a>
-      </nav>
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-inner">
+    <div class="hero-head">
+      <h1 id="hero-title">Show the AI what you mean.</h1>
+      <p class="lede">Put things on a stage, frame the shot, press SHOOT. VisualPrompt paints the picture with everything roughly where you put it.</p>
     </div>
-  </header>
-
-  <main id="main">
-    <a id="top" tabindex="-1"></a>
-
-    <!-- HERO ============================================================ -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">For people who don't speak AI</p>
-          <h1>
-            Make AI pictures
-            <span class="serif"><em>the way you actually</em></span>
-            <span class="hl">pictured them.</span>
-          </h1>
-
-          <p class="hero-lede">
-            AI is great at painting. It's pretty bad at reading your mind.
-            <strong>VisualPrompt sits in between.</strong>
-            Drop a few shapes where you want things, frame the picture like a phone camera,
-            write one normal sentence — and let the AI do the painting part.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-lg btn-inverse" href="https://app.visualprompt.io/">Try it now — it's a browser tab</a>
-            <a class="btn btn-lg btn-ghost" href="#how">Show me how it works</a>
-          </div>
-
-          <p class="hero-foot small muted">
-            No installs. No prompt courses. No "negative prompts", whatever those are.
-          </p>
-        </div>
-
-        <!-- Asymmetric, slightly tilted product card -->
-        <aside class="hero-stage" aria-label="Product preview">
-          <div class="stage-frame">
-            <div class="stage-chrome">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="stage-body">
-              <!-- Decorative illustration: a tiny scene + camera framing -->
-              <svg class="scene-illustration" viewBox="0 0 320 200" role="img" aria-label="A simple staged scene with a cube and a sphere on a ground plane, framed by a camera viewfinder">
-                <defs>
-                  <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#9bbcff" stop-opacity="0.18"/>
-                    <stop offset="1" stop-color="#9bbcff" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <!-- ground plane -->
-                <path d="M20 150 L300 150 L260 185 L60 185 Z" fill="url(#ground)" stroke="rgba(255,255,255,0.18)"/>
-                <!-- grid lines -->
-                <path d="M60 185 L100 150 M120 185 L150 150 M180 185 L200 150 M240 185 L250 150" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-                <!-- cube -->
-                <g transform="translate(100 95)">
-                  <path d="M0 30 L30 15 L60 30 L60 60 L30 75 L0 60 Z" fill="rgba(91,156,255,0.25)" stroke="#9bc1ff" stroke-width="1.6"/>
-                  <path d="M0 30 L30 45 L60 30 M30 45 L30 75" stroke="#9bc1ff" stroke-width="1.6" fill="none"/>
-                </g>
-                <!-- sphere -->
-                <circle cx="220" cy="125" r="22" fill="rgba(255,210,140,0.25)" stroke="#ffd28c" stroke-width="1.6"/>
-                <circle cx="213" cy="118" r="6" fill="rgba(255,255,255,0.35)"/>
-                <!-- cone hint -->
-                <path d="M170 140 L185 100 L200 140 Z" fill="rgba(178,255,200,0.18)" stroke="#b5f0c8" stroke-width="1.4"/>
-                <!-- camera frame brackets -->
-                <g stroke="#fff" stroke-width="1.6" fill="none" opacity="0.85">
-                  <path d="M30 35 L30 20 L50 20"/>
-                  <path d="M290 20 L305 20 L305 38"/>
-                  <path d="M305 165 L305 182 L285 182"/>
-                  <path d="M50 182 L30 182 L30 165"/>
-                </g>
-                <!-- caption -->
-                <text x="160" y="14" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-family="Inter, sans-serif" font-size="9" letter-spacing="2">YOUR FRAME — YOUR CALL</text>
-
-                <!-- "you place this" annotation, pointing at the cube top corner -->
-                <g class="scene-annotation">
-                  <text x="44" y="48" fill="rgba(255,255,255,0.92)" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="13" transform="rotate(-3 44 48)">you place this</text>
-                  <path d="M70 56 C 92 76, 108 90, 126 108" stroke="#9bc1ff" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="2 3.5"/>
-                  <path d="M120 102 L130 112 L122 116" stroke="#9bc1ff" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                </g>
-              </svg>
-            </div>
-          </div>
-        </aside>
+<!-- STAGE:BEGIN -->
+<div class="stage-block" data-stage>
+  <div class="stage-matte stage-matte--view">
+    <div class="stage-frame">
+      <div class="stage-view" data-stage-view>
+        <picture>
+          <source type="image/avif" srcset="/img/stage-default-768.avif 768w, /img/stage-default-1536.avif 1536w" sizes="(min-width: 1200px) 500px, (min-width: 1024px) 45vw, (min-width: 640px) 90vw, 100vw">
+          <img class="stage-still" src="/img/stage-default-1536.webp" srcset="/img/stage-default-768.webp 768w, /img/stage-default-1536.webp 1536w" sizes="(min-width: 1200px) 500px, (min-width: 1024px) 45vw, (min-width: 640px) 90vw, 100vw" width="1536" height="864" fetchpriority="high" decoding="async" alt="The stage: a floor lamp at the back left, a green sofa in the middle and a grey cat at the front right, on a cream floor with a fine grid.">
+        </picture>
       </div>
-
-      <!-- Soft trust strip -->
-      <div class="container trust-strip">
-        <span>Built for people who say things like:</span>
-        <em>"I have an idea, I just can't <u>describe</u> it."</em>
+      <div class="stage-corners" aria-hidden="true"><span class="stage-corner stage-corner--tl"></span><span class="stage-corner stage-corner--tr"></span><span class="stage-corner stage-corner--bl"></span><span class="stage-corner stage-corner--br"></span></div>
+    </div>
+    <div class="stage-slate">
+      <p class="stage-readout hw">35 mm · 16:9 · 1536 × 864</p>
+    </div>
+    <div class="visually-hidden" role="status" data-stage-live></div>
+  </div>
+  <div class="stage-dock">
+    <div class="stage-dock-row">
+      <div class="stage-shot-block">
+        <p class="stage-label">Shot <span class="stage-label-sub">sent with every take</span></p>
+        <p class="stage-shot prompt-text">A cosy living room at dusk. The lamp is on.</p>
       </div>
-    </section>
-
-    <!-- PROBLEM / SOUND FAMILIAR ======================================== -->
-    <section id="problem" class="band band-problem">
-      <div class="container problem-grid">
-        <div class="problem-head">
-          <p class="eyebrow eyebrow-warm">Sound familiar?</p>
-          <h2>
-            You typed the prompt seven times.<br/>
-            <span class="serif"><em>The cat is still floating.</em></span>
-          </h2>
-          <p class="muted">
-            Every "AI image" tool wants you to be a poet, a photographer, and a Stable&nbsp;Diffusion engineer.
-            Most people aren't. Most people just have an <strong>idea</strong>.
-          </p>
-        </div>
-
-        <ul class="pain-list" role="list">
-          <li class="pain pain-a">
-            <div class="pain-quote">"A cosy reading nook with a cat by the window."</div>
-            <div class="pain-result">→ five mugs and a confused dog.</div>
-          </li>
-          <li class="pain pain-b">
-            <div class="pain-quote">"Slightly above and behind the lamp."</div>
-            <div class="pain-result">→ AI: <em>does whatever it feels like.</em></div>
-          </li>
-          <li class="pain pain-c">
-            <div class="pain-quote">Tries again with "cinematic, 35mm, golden hour".</div>
-            <div class="pain-result">→ still the wrong scene. Now blurrier.</div>
-          </li>
-        </ul>
+      <div class="stage-style">
+        <p class="stage-label">Style</p>
+        <p class="stage-chip">Photoreal</p>
       </div>
-    </section>
+      <button class="stage-shoot" type="button" data-shoot>
+        <span class="stage-shoot-fill" aria-hidden="true"></span>
+        <span class="stage-shoot-label"><span class="stage-shoot-dot" aria-hidden="true"></span>SHOOT</span>
+        <span class="stage-shoot-sub" data-shoot-sub>Take 1</span>
+      </button>
+    </div>
+  </div>
+  <div class="stage-matte stage-matte--take" data-take>
+    <div class="stage-take-frame" data-take-frame>
+      <div class="stage-take-empty stage-js" data-take-empty>
+        <p class="stage-take-n hw">Take 1</p>
+        <p class="stage-take-press">Press SHOOT</p>
+        <p class="stage-take-note" data-take-note hidden>Every arrangement of this stage was shot in advance, so SHOOT is instant here. In the app a take takes under a minute.</p>
+      </div>
+      <picture class="stage-nojs">
+        <source type="image/avif" srcset="/img/stage-frame-default-768.avif 768w, /img/stage-frame-default-1536.avif 1536w" sizes="(min-width: 1200px) 500px, (min-width: 1024px) 45vw, 100vw">
+        <img class="stage-take-media" src="/img/stage-frame-default-768.webp" srcset="/img/stage-frame-default-768.webp 768w, /img/stage-frame-default-1536.webp 1536w" sizes="(min-width: 1200px) 500px, (min-width: 1024px) 45vw, 100vw" width="1536" height="864" loading="lazy" decoding="async" alt="The frame SHOOT sends: the stage without its grid, with the lamp at the back left, the sofa in the middle and the cat at the front right.">
+      </picture>
+    </div>
+    <div class="stage-slate" data-take-slate>
+      <h2 class="stage-take-title hw stage-nojs">What SHOOT sends</h2>
+    </div>
+  </div>
+  <div class="stage-notes" role="status" data-notes>
+    <div class="stage-nojs">
+      <dl class="stage-sends">
+        <dt>Frame</dt><dd>The still above: the view through the camera, without the grid</dd>
+        <dt>Where things stand</dt><dd>cat · front right, lamp · back left, sofa · in the middle</dd>
+        <dt>Camera</dt><dd>35 mm · from the front left, above head height, looking down</dd>
+        <dt>Shot</dt><dd class="prompt-text">A cosy living room at dusk. The lamp is on.</dd>
+        <dt>Style</dt><dd>Photoreal</dd>
+        <dt>Objects</dt><dd>What each one is, with a reference picture of it</dd>
+      </dl>
+      <p class="stage-closing">This page doesn’t call the AI. In the app, SHOOT turns exactly this into a picture in under a minute.</p>
+    </div>
+  </div>
+</div>
+<!-- STAGE:END -->
+  </div>
+</section>
 
-    <!-- THE BRIDGE ====================================================== -->
-    <section id="bridge" class="band band-bridge">
-      <div class="container bridge-grid">
-        <div class="bridge-visual" aria-hidden="true">
-          <svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A small bridge connecting a person on the left to an AI on the right">
-            <defs>
-              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#1f3f6f" stop-opacity="0.0"/>
-                <stop offset="1" stop-color="#1f3f6f" stop-opacity="0.35"/>
-              </linearGradient>
-            </defs>
-            <rect x="0" y="0" width="420" height="240" fill="url(#sky)"/>
-
-            <!-- left shore -->
-            <path d="M0 200 L150 200 L130 230 L0 230 Z" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.18)"/>
-            <!-- right shore -->
-            <path d="M270 200 L420 200 L420 230 L290 230 Z" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.18)"/>
-
-            <!-- bridge -->
-            <path d="M150 200 C 200 160, 220 160, 270 200" stroke="#9bc1ff" stroke-width="2.4" fill="none"/>
-            <path d="M150 200 L150 215 M270 200 L270 215" stroke="#9bc1ff" stroke-width="1.6"/>
-            <path d="M170 188 L170 205 M195 178 L195 200 M225 178 L225 200 M250 188 L250 205" stroke="rgba(155,193,255,0.5)" stroke-width="1.2"/>
-
-            <!-- bridge label -->
-            <text x="210" y="155" text-anchor="middle" fill="rgba(255,255,255,0.78)" font-family="Fraunces, serif" font-style="italic" font-size="15">VisualPrompt</text>
-
-            <!-- left figure (you) -->
-            <g transform="translate(85 145)">
-              <circle cx="0" cy="0" r="9" fill="none" stroke="#fff" stroke-width="1.6"/>
-              <path d="M0 9 L0 35 M-12 22 L12 22 M-10 50 L0 35 L10 50" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-              <text x="0" y="74" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="Inter, sans-serif" font-size="11" letter-spacing="2">YOU</text>
-            </g>
-
-            <!-- right figure (AI) -->
-            <g transform="translate(345 150)">
-              <rect x="-16" y="-14" width="32" height="28" rx="6" fill="none" stroke="#ffd28c" stroke-width="1.6"/>
-              <circle cx="-6" cy="-2" r="2" fill="#ffd28c"/>
-              <circle cx="6" cy="-2" r="2" fill="#ffd28c"/>
-              <path d="M-6 7 Q 0 10 6 7" stroke="#ffd28c" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-              <path d="M-16 -10 L-22 -10 M16 -10 L22 -10 M-16 6 L-22 6 M16 6 L22 6" stroke="#ffd28c" stroke-width="1.4"/>
-              <text x="0" y="34" text-anchor="middle" fill="rgba(255,210,140,0.85)" font-family="Inter, sans-serif" font-size="11" letter-spacing="2">AI</text>
-            </g>
-
-            <!-- water hint -->
-            <path d="M0 230 Q 105 240 210 230 T 420 230" stroke="rgba(155,193,255,0.25)" stroke-width="1" fill="none"/>
-          </svg>
+<section class="section" id="set" aria-labelledby="set-title">
+  <div class="wrap section-inner">
+    <div class="section-head">
+      <h2 id="set-title">That was three objects. The app is the whole set.</h2>
+      <p class="section-body">Same stage, with everything around it: your own objects, a camera you can walk around, five lenses, five frames and six styles. You write one sentence for the mood. Where things stand comes from the stage.</p>
+    </div>
+    <figure class="set-figure">
+      <div class="set-shots">
+        <div class="set-desktop">
+          <picture>
+            <source type="image/avif" srcset="/img/editor-720.avif 720w, /img/editor-1440.avif 1440w" sizes="(min-width: 1200px) 860px, (min-width: 720px) 72vw, calc(100vw - 32px)">
+            <img src="/img/editor-1440.webp" srcset="/img/editor-720.webp 720w, /img/editor-1440.webp 1440w" sizes="(min-width: 1200px) 860px, (min-width: 720px) 72vw, calc(100vw - 32px)" width="1440" height="848" loading="lazy" decoding="async" alt="The VisualPrompt editor. Left, the camera panel with five lenses from 16 to 85 mm and five frames. In the middle, the cream stage with a few placed objects inside the camera frame, captioned 21 mm, 16:9, 1536 × 864. Right, the list of objects with a Create object button. At the bottom, the style menu set to Photoreal, the shot sentence about a misty forest clearing at dawn and the orange SHOOT key: Take 1, 4 tokens.">
+          </picture>
+          <span class="mark mark--lens" aria-hidden="true">1</span>
+          <span class="mark mark--frame" aria-hidden="true">2</span>
+          <span class="mark mark--stage" aria-hidden="true">3</span>
+          <span class="mark mark--prints" aria-hidden="true">4</span>
+          <span class="mark mark--shoot" aria-hidden="true">5</span>
         </div>
-
-        <div class="bridge-copy">
-          <p class="eyebrow">The actual idea</p>
-          <h2>The bridge between <em>you</em> and <em>AI</em>.</h2>
-          <p>
-            You have an image in your head. AI knows how to paint almost anything.
-            The hard part — the part nobody sells you a course on, because it shouldn't need one —
-            is in the <strong>middle</strong>.
-          </p>
-          <p>
-            VisualPrompt is that middle. You stage your idea like a tiny film set. The AI takes it from there.
-          </p>
-          <ul class="bridge-bullets" role="list">
-            <li><b>You</b> place the things.</li>
-            <li><b>You</b> point the camera.</li>
-            <li><b>You</b> say the vibe in plain words.</li>
-            <li><b>The AI</b> handles colors, light, materials, mood.</li>
-          </ul>
+        <div class="set-phone">
+          <picture>
+            <source type="image/avif" srcset="/img/editor-phone-390.avif">
+            <img src="/img/editor-phone-390.webp" width="390" height="792" loading="lazy" decoding="async" alt="The same editor on a phone: the stage in the middle with the camera and object panels folded to the sides, and the shot sentence and a wide SHOOT key at the bottom.">
+          </picture>
         </div>
       </div>
-    </section>
-
-    <!-- HOW IT WORKS ==================================================== -->
-    <section id="how" class="band band-how">
-      <div class="container">
-        <header class="section-head section-head-left">
-          <p class="eyebrow">How it works</p>
-          <h2>Three small things. <span class="serif"><em>One real picture.</em></span></h2>
-          <p class="muted">No tutorial. The whole flow takes about as long as writing a tweet.</p>
-        </header>
-
-        <ol class="steps" role="list">
-          <li class="step step-1">
-            <div class="step-marker"><span>01</span></div>
-            <div class="step-body">
-              <h3>Place</h3>
-              <p>Drag simple blocks onto the floor. A box for the couch, a sphere for the cat, a cone for the lamp. Like building with toy bricks. <em>You can't break it.</em></p>
-            </div>
-            <div class="step-doodle" aria-hidden="true">
-              <svg viewBox="0 0 120 80" fill="none">
-                <rect x="14" y="40" width="34" height="26" rx="3" stroke="#9bc1ff" stroke-width="1.6"/>
-                <circle cx="72" cy="55" r="11" stroke="#ffd28c" stroke-width="1.6"/>
-                <path d="M95 64 L102 40 L109 64 Z" stroke="#b5f0c8" stroke-width="1.6"/>
-                <path d="M0 70 L120 70" stroke="rgba(255,255,255,0.2)" stroke-dasharray="2 4"/>
-              </svg>
-            </div>
-          </li>
-
-          <li class="step step-2">
-            <div class="step-marker"><span>02</span></div>
-            <div class="step-body">
-              <h3>Frame</h3>
-              <p>Spin around your scene until it looks like the picture you wanted. Closer? Lower? More tilted? Move the camera, not the words.</p>
-            </div>
-            <div class="step-doodle" aria-hidden="true">
-              <svg viewBox="0 0 120 80" fill="none">
-                <rect x="22" y="14" width="76" height="52" stroke="#fff" stroke-width="1.6"/>
-                <path d="M22 14 L8 6 M98 14 L112 6 M22 66 L8 74 M98 66 L112 74" stroke="rgba(255,255,255,0.5)" stroke-width="1.4"/>
-                <circle cx="60" cy="40" r="3" fill="#9bc1ff"/>
-              </svg>
-            </div>
-          </li>
-
-          <li class="step step-3">
-            <div class="step-marker"><span>03</span></div>
-            <div class="step-body">
-              <h3>Describe</h3>
-              <p>One sentence is enough. <em>"Cosy reading nook, evening light, soft watercolor."</em> No magic words, no negative prompts, no formula.</p>
-            </div>
-            <div class="step-doodle" aria-hidden="true">
-              <svg viewBox="0 0 120 80" fill="none">
-                <rect x="10" y="18" width="100" height="40" rx="20" stroke="#9bc1ff" stroke-width="1.6"/>
-                <path d="M28 58 L20 70 L36 58" stroke="#9bc1ff" stroke-width="1.6" fill="none"/>
-                <path d="M22 32 L66 32 M22 42 L86 42" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" stroke-linecap="round"/>
-              </svg>
-            </div>
-          </li>
+      <figcaption>
+        <ol class="set-legend">
+          <li><span class="mark" aria-hidden="true">1</span> Lens</li>
+          <li><span class="mark" aria-hidden="true">2</span> Frame</li>
+          <li><span class="mark" aria-hidden="true">3</span> Stage</li>
+          <li><span class="mark" aria-hidden="true">4</span> What the camera prints</li>
+          <li><span class="mark" aria-hidden="true">5</span> SHOOT</li>
         </ol>
+      </figcaption>
+    </figure>
+  </div>
+</section>
 
-        <div class="steps-result" aria-label="Example output area">
-          <div class="result-arrow" aria-hidden="true">
-            <svg viewBox="0 0 60 28" fill="none">
-              <path d="M2 14 L52 14" stroke="#9bc1ff" stroke-width="1.6"/>
-              <path d="M44 6 L54 14 L44 22" stroke="#9bc1ff" stroke-width="1.6" fill="none"/>
-            </svg>
+<section class="section section--matte" id="pair" aria-labelledby="pair-title">
+  <div class="wrap section-inner">
+    <div class="section-head">
+      <h2 id="pair-title">Fifteen spheres in. A town square out.</h2>
+      <p class="section-body">A real pair: a stage arranged in the editor, then the take the AI rendered from it. The spheres became cafés, cars and people, roughly where they were placed. Colours, light and materials are the AI’s call.</p>
+    </div>
+    <div class="pair">
+      <figure class="pair-item">
+        <img src="/img/pair-stage-1280.webp" srcset="/img/pair-stage-640.webp 640w, /img/pair-stage-1280.webp 1280w" sizes="(min-width: 1200px) 540px, (min-width: 720px) 46vw, calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" alt="The stage: fifteen coloured spheres placed on a grid">
+        <figcaption class="readout">Stage · 15 shapes</figcaption>
+      </figure>
+      <figure class="pair-item">
+        <img src="/img/pair-take-1280.webp" srcset="/img/pair-take-640.webp 640w, /img/pair-take-1280.webp 1280w" sizes="(min-width: 1200px) 540px, (min-width: 720px) 46vw, calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" alt="The take: a sunlit town square with cafés, cars, people and a river, laid out like the stage">
+        <figcaption class="readout">Take 1</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="words" aria-labelledby="words-title">
+  <div class="wrap section-inner">
+    <h2 id="words-title" class="words-title">Saying where things go takes a lot of words.</h2>
+    <div class="words">
+      <div class="words-card">
+        <p class="words-count"><span class="words-num">68</span> <span class="words-unit">words, typed</span></p>
+        <p class="prompt-text words-prompt">A cosy living room at dusk. A grey cat sits on the floor at the front right of the picture, about a metre in front of a green sofa that stands in the middle of the room. A tall floor lamp stands behind the sofa on the left, and its light falls on the cat. The camera is above head height at the front left, looking down. Photoreal.</p>
+        <p class="words-note">And the AI still has to guess what “about a metre” means.</p>
+      </div>
+      <div class="words-card words-card--stage">
+        <p class="words-count"><span class="words-num">10</span> <span class="words-unit">words, plus three drags</span></p>
+        <p class="prompt-text words-prompt">A cosy living room at dusk. The lamp is on.</p>
+        <p class="words-note">Where things stand and where the camera looks come from the stage, not from words.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="camera" aria-labelledby="camera-title">
+  <div class="wrap section-inner camera">
+    <div class="camera-copy">
+      <h2 id="camera-title">Change the lens, not the words.</h2>
+      <p class="section-body">Same stage, same sentence. Pick a lens and a frame, like on a camera. What the frame shows is what the AI gets.</p>
+      <div class="cam-controls">
+        <div class="cam-group">
+          <div class="cam-group-head">
+            <span class="cam-group-label" id="lens-label">Lens</span>
+            <span class="readout" id="lens-readout">21 mm · 59°</span>
           </div>
-          <div class="result-tile" data-placeholder="Example AI image — drop a real generated PNG here later">
-            <span class="result-caption">your picture, painted by the AI — but staged by you</span>
+          <div class="tile-row" role="group" aria-labelledby="lens-label">
+            <button type="button" class="cam-tile lens-tile" data-mm="16" data-fov="74" aria-pressed="false"><svg class="lens-wedge" width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M3.50 1L14 15L24.50 1"/></svg><span class="cam-tile-value">16<span class="cam-tile-unit"> mm</span></span></button>
+            <button type="button" class="cam-tile lens-tile" data-mm="21" data-fov="59" aria-pressed="true"><svg class="lens-wedge" width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M6.00 1L14 15L22.00 1"/></svg><span class="cam-tile-value">21<span class="cam-tile-unit"> mm</span></span></button>
+            <button type="button" class="cam-tile lens-tile" data-mm="35" data-fov="38" aria-pressed="false"><svg class="lens-wedge" width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M9.20 1L14 15L18.80 1"/></svg><span class="cam-tile-value">35<span class="cam-tile-unit"> mm</span></span></button>
+            <button type="button" class="cam-tile lens-tile" data-mm="50" data-fov="27" aria-pressed="false"><svg class="lens-wedge" width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M10.64 1L14 15L17.36 1"/></svg><span class="cam-tile-value">50<span class="cam-tile-unit"> mm</span></span></button>
+            <button type="button" class="cam-tile lens-tile" data-mm="85" data-fov="16" aria-pressed="false"><svg class="lens-wedge" width="28" height="16" viewBox="0 0 28 16" aria-hidden="true"><path d="M12.02 1L14 15L15.98 1"/></svg><span class="cam-tile-value">85<span class="cam-tile-unit"> mm</span></span></button>
+          </div>
+        </div>
+        <div class="cam-group">
+          <div class="cam-group-head">
+            <span class="cam-group-label" id="frame-label">Frame</span>
+            <span class="readout" id="frame-readout">16:9</span>
+          </div>
+          <div class="tile-row" role="group" aria-labelledby="frame-label">
+            <button type="button" class="cam-tile frame-tile" data-frame="16:9" data-ratio="1.7778" data-out="1536 × 864" aria-pressed="true" aria-label="Frame 16:9"><svg class="frame-glyph" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect x="1.0" y="3.3" width="24.0" height="13.5" rx="1.5"/></svg><span class="cam-tile-value">16:9</span></button>
+            <button type="button" class="cam-tile frame-tile" data-frame="4:3" data-ratio="1.3333" data-out="1344 × 1008" aria-pressed="false" aria-label="Frame 4:3"><svg class="frame-glyph" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect x="1.0" y="1.0" width="24.0" height="18.0" rx="1.5"/></svg><span class="cam-tile-value">4:3</span></button>
+            <button type="button" class="cam-tile frame-tile" data-frame="1:1" data-ratio="1" data-out="1152 × 1152" aria-pressed="false" aria-label="Frame 1:1"><svg class="frame-glyph" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect x="4.0" y="1.0" width="18.0" height="18.0" rx="1.5"/></svg><span class="cam-tile-value">1:1</span></button>
+            <button type="button" class="cam-tile frame-tile" data-frame="3:4" data-ratio="0.75" data-out="1008 × 1344" aria-pressed="false" aria-label="Frame 3:4"><svg class="frame-glyph" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect x="6.3" y="1.0" width="13.5" height="18.0" rx="1.5"/></svg><span class="cam-tile-value">3:4</span></button>
+            <button type="button" class="cam-tile frame-tile" data-frame="9:16" data-ratio="0.5625" data-out="864 × 1536" aria-pressed="false" aria-label="Frame 9:16"><svg class="frame-glyph" width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect x="7.9" y="1.0" width="10.1" height="18.0" rx="1.5"/></svg><span class="cam-tile-value">9:16</span></button>
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- FOR YOU IF ====================================================== -->
-    <section id="for-you" class="band band-foryou">
-      <div class="container foryou-grid">
-        <div class="foryou-copy">
-          <p class="eyebrow">It's for you if…</p>
-          <h2>
-            You have <em>an idea</em>,
-            <br/>not a <span class="strike">prompt-engineering certificate</span>.
-          </h2>
-          <p class="muted">
-            VisualPrompt is built for people who tried AI image tools once, didn't get what they wanted,
-            and quietly closed the tab. We made the tool we wanted to hand them.
-          </p>
+    </div>
+    <figure class="vf">
+      <div class="vf-box">
+        <div class="vf-frame">
+          <span class="vf-clip"><img class="vf-img" src="/img/vf-21-1280.webp" srcset="/img/vf-21-640.webp 640w, /img/vf-21-1280.webp 1280w" sizes="(min-width: 900px) 640px, 100vw" width="1280" height="720" loading="lazy" decoding="async" alt="The stage from the top of the page through the chosen lens and frame: the lamp at the back left, the sofa in the middle, the cat at the front right."></span>
+          <span class="brackets" aria-hidden="true"><span></span></span>
         </div>
+      </div>
+      <figcaption class="readout vf-readout" id="vf-readout" aria-live="polite">21 mm · 16:9 · 1536 × 864</figcaption>
+    </figure>
+  </div>
+</section>
 
-        <ul class="chips" role="list">
-          <li>Bloggers &amp; newsletter writers</li>
-          <li>Etsy / small-shop owners</li>
-          <li>Hobbyist makers &amp; journallers</li>
-          <li>Teachers &amp; parents</li>
-          <li>D&amp;D / tabletop folks</li>
-          <li>People who can't draw <em>(yet)</em></li>
-          <li>Anyone with a clear picture in their head</li>
-          <li>Curious humans, generally</li>
+<section class="section" id="styles" aria-labelledby="styles-title">
+  <div class="wrap section-inner styles">
+    <div class="styles-copy">
+      <h2 id="styles-title">Pick a style from a menu.</h2>
+      <p class="section-body">No style words to learn. Each object can get a small picture of itself in the style you choose, so you see the look before you shoot. Or type your own.</p>
+      <div class="style-keys" role="group" aria-label="Style">
+        <button type="button" class="style-key" data-style="photoreal" aria-pressed="true">Photoreal</button>
+        <button type="button" class="style-key" data-style="animation3d" aria-pressed="false">3D animation</button>
+        <button type="button" class="style-key" data-style="anime" aria-pressed="false">Anime</button>
+        <button type="button" class="style-key" data-style="watercolor" aria-pressed="false">Watercolour</button>
+        <button type="button" class="style-key" data-style="claymation" aria-pressed="false">Claymation</button>
+        <button type="button" class="style-key" data-style="pixel" aria-pressed="false">Pixel art</button>
+      </div>
+    </div>
+    <ul class="sprites">
+      <li class="sprite is-current" data-style="photoreal">
+        <figure>
+          <img src="/img/sprite-photoreal-512.webp" srcset="/img/sprite-photoreal-256.webp 256w, /img/sprite-photoreal-512.webp 512w" sizes="(min-width: 900px) 170px, (min-width: 720px) 30vw, 45vw" width="512" height="512" loading="lazy" decoding="async" alt="A white teapot, photorealistic">
+          <figcaption class="readout">Sprite · teapot · Photoreal</figcaption>
+        </figure>
+      </li>
+      <li class="sprite" data-style="animation3d">
+        <figure>
+          <img src="/img/sprite-animation3d-512.webp" srcset="/img/sprite-animation3d-256.webp 256w, /img/sprite-animation3d-512.webp 512w" sizes="(min-width: 900px) 170px, (min-width: 720px) 30vw, 45vw" width="512" height="512" loading="lazy" decoding="async" alt="The teapot as a smooth 3D animation model">
+          <figcaption class="readout">Sprite · teapot · 3D animation</figcaption>
+        </figure>
+      </li>
+      <li class="sprite" data-style="anime">
+        <figure>
+          <img src="/img/sprite-anime-512.webp" srcset="/img/sprite-anime-256.webp 256w, /img/sprite-anime-512.webp 512w" sizes="(min-width: 900px) 170px, (min-width: 720px) 30vw, 45vw" width="512" height="512" loading="lazy" decoding="async" alt="The teapot drawn in anime style, with clean outlines">
+          <figcaption class="readout">Sprite · teapot · Anime</figcaption>
+        </figure>
+      </li>
+      <li class="sprite" data-style="watercolor">
+        <figure>
+          <img src="/img/sprite-watercolor-512.webp" srcset="/img/sprite-watercolor-256.webp 256w, /img/sprite-watercolor-512.webp 512w" sizes="(min-width: 900px) 170px, (min-width: 720px) 30vw, 45vw" width="512" height="512" loading="lazy" decoding="async" alt="The teapot painted in watercolour">
+          <figcaption class="readout">Sprite · teapot · Watercolour</figcaption>
+        </figure>
+      </li>
+      <li class="sprite" data-style="claymation">
+        <figure>
+          <img src="/img/sprite-claymation-512.webp" srcset="/img/sprite-claymation-256.webp 256w, /img/sprite-claymation-512.webp 512w" sizes="(min-width: 900px) 170px, (min-width: 720px) 30vw, 45vw" width="512" height="512" loading="lazy" decoding="async" alt="The teapot as a sculpted clay model">
+          <figcaption class="readout">Sprite · teapot · Claymation</figcaption>
+        </figure>
+      </li>
+      <li class="sprite" data-style="pixel">
+        <figure>
+          <img src="/img/sprite-pixel-512.webp" srcset="/img/sprite-pixel-256.webp 256w, /img/sprite-pixel-512.webp 512w" sizes="(min-width: 900px) 170px, (min-width: 720px) 30vw, 45vw" width="512" height="512" loading="lazy" decoding="async" alt="The teapot as pixel art with a blue flower pattern">
+          <figcaption class="readout">Sprite · teapot · Pixel art</figcaption>
+        </figure>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="for" aria-labelledby="for-title">
+  <div class="wrap section-inner for">
+    <div class="for-col">
+      <h2 id="for-title">For people who don’t speak AI.</h2>
+      <p>A cover for your newsletter, a banner for your shop, a picture for Monday’s worksheet, a map for Friday’s game night. No seeds, samplers or negative prompts.</p>
+    </div>
+    <div class="for-col">
+      <h2>Still pictures, for now.</h2>
+      <p>VisualPrompt makes still images. No video, no animation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap section-inner">
+    <div class="section-head">
+      <h2 id="pricing-title">Plans</h2>
+      <p class="section-body">Every plan comes with fresh tokens each month. A take costs 4 tokens, a sprite half a token.</p>
+    </div>
+    <div class="pricing" data-billing="monthly">
+      <div class="pricing-bar">
+        <div class="billing" role="group" aria-label="Billing">
+          <button type="button" class="billing-key" data-billing="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" class="billing-key" data-billing="yearly" aria-pressed="false">Yearly</button>
+        </div>
+        <p class="pricing-status" id="pricing-status">Plans open soon. Accounts are invite-only for now.</p>
+      </div>
+      <ul class="plans">
+        <li class="plan">
+          <h3 class="plan-name">Basic</h3>
+          <p class="plan-price"><span class="plan-amount">€9.99</span> <span class="plan-per">/ month</span></p>
+          <p class="plan-note" data-period="monthly">Billed monthly</p>
+          <p class="plan-note" data-period="yearly">Monthly only</p>
+          <ul class="plan-facts">
+            <li>100 tokens a month</li>
+            <li>Up to 25 takes a month</li>
+          </ul>
+          <button type="button" class="btn btn--secondary plan-btn" disabled aria-describedby="pricing-status">Coming soon</button>
+        </li>
+        <li class="plan">
+          <h3 class="plan-name">Pro</h3>
+          <p class="plan-price" data-period="monthly"><span class="plan-amount">€19.99</span> <span class="plan-per">/ month</span></p>
+          <p class="plan-note" data-period="monthly">Billed monthly</p>
+          <p class="plan-price" data-period="yearly"><span class="plan-amount">€219.99</span> <span class="plan-per">/ year</span></p>
+          <p class="plan-note" data-period="yearly">€18.33 a month, billed yearly · save €19.89</p>
+          <ul class="plan-facts">
+            <li>200 tokens a month</li>
+            <li>Up to 50 takes a month</li>
+          </ul>
+          <button type="button" class="btn btn--secondary plan-btn" disabled aria-describedby="pricing-status">Coming soon</button>
+        </li>
+        <li class="plan">
+          <h3 class="plan-name">Creator</h3>
+          <p class="plan-price" data-period="monthly"><span class="plan-amount">€49.99</span> <span class="plan-per">/ month</span></p>
+          <p class="plan-note" data-period="monthly">Billed monthly</p>
+          <p class="plan-price" data-period="yearly"><span class="plan-amount">€549.99</span> <span class="plan-per">/ year</span></p>
+          <p class="plan-note" data-period="yearly">€45.83 a month, billed yearly · save €49.89</p>
+          <ul class="plan-facts">
+            <li>600 tokens a month</li>
+            <li>Up to 150 takes a month</li>
+          </ul>
+          <button type="button" class="btn btn--secondary plan-btn" disabled aria-describedby="pricing-status">Coming soon</button>
+        </li>
+      </ul>
+      <p class="pricing-fine">Prices include VAT. Plan tokens are topped up at the start of every billing month and don’t carry over. Extra tokens, bought on top of a plan, never expire. Monthly plans can be cancelled to the end of any month. Yearly plans run for 12 months. Details in our <a href="/agb/" hreflang="de">terms (AGB, in German)</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--panel" id="invite" aria-labelledby="invite-title">
+  <div class="wrap section-inner invite">
+    <h2 id="invite-title">Invite-only, for now.</h2>
+    <p class="lede invite-body">There is no public sign-up yet. Someone from VisualPrompt sets up your account and sends you the details to sign in with.</p>
+    <div class="invite-actions">
+      <button type="button" class="btn btn--primary" disabled aria-describedby="invite-status">Request an invite</button>
+      <p class="invite-status" id="invite-status">Invite requests open soon.</p>
+    </div>
+    <p class="invite-signin"><a href="https://app.visualprompt.io/">Already invited? Sign in</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-top">
+      <p class="site-footer-brand"><span class="wordmark"><span class="wordmark-mark" aria-hidden="true"></span>VisualPrompt</span> <span class="site-footer-claim">Show the AI what you mean.</span></p>
+      <nav class="site-footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="https://app.visualprompt.io/">Sign in</a></li>
         </ul>
-
-        <aside class="foryou-quote">
-          <blockquote>
-            "I'm not an AI person. I just want the lamp to be <em>over there</em>."
-          </blockquote>
-          <p class="quote-attrib">— literally everyone we built this for</p>
-        </aside>
-      </div>
-    </section>
-
-    <!-- HONEST FINE PRINT =============================================== -->
-    <section class="band band-honest">
-      <div class="container honest-grid">
-        <div>
-          <p class="eyebrow">A note from us</p>
-          <h2 class="honest-title">We do <em>still images</em> today. <br/>That's it. <span class="serif">On purpose.</span></h2>
-        </div>
-        <p class="honest-body">
-          Plenty of AI tools promise everything and deliver soup. VisualPrompt does one thing:
-          it helps you direct an <strong>AI image</strong> instead of guessing at it.
-          More formats are on the way — but we'd rather ship one thing that actually works for you
-          than four that almost do.
-        </p>
-      </div>
-    </section>
-
-    <!-- CTA ============================================================= -->
-    <section class="band band-cta">
-      <div class="container cta-inner">
-        <div class="cta-copy">
-          <h2>Ready to place your idea?</h2>
-          <p class="muted">It opens in a browser tab. There's nothing to install, sign up takes a moment, and the first picture takes about a minute.</p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn-lg btn-inverse" href="https://app.visualprompt.io/">Open VisualPrompt →</a>
-          <span class="cta-host small muted">app.visualprompt.io</span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <div class="footer-logo logo">
-          <span class="logo-mark" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 22 22" fill="none">
-              <rect x="2.5" y="2.5" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
-              <rect x="8.5" y="8.5" width="11" height="11" rx="1.5" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
-            </svg>
-          </span>
-          <span class="logo-word">visual<span class="logo-em">prompt</span></span>
-        </div>
-        <p class="small muted">
-          The bridge between AI image generation and people who don't speak AI.
-        </p>
-      </div>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="https://app.visualprompt.io/">Web app</a>
-        <a href="#how">How it works</a>
-        <a href="#for-you">Who it's for</a>
-        <a href="https://github.com/VisualPrompt-io">GitHub</a>
       </nav>
     </div>
-    <div class="container footer-bottom">
-      <nav class="footer-legal" aria-label="Rechtliches">
-        <a href="impressum.html" hreflang="de">Impressum</a>
-        <a href="datenschutz.html" hreflang="de">Datenschutzerklärung</a>
+    <div class="site-footer-bottom">
+      <p class="site-footer-company">VisualPrompt GbR · Fellbach · © 2026</p>
+      <nav class="site-footer-legal" aria-label="Rechtliches" lang="de">
+        <ul>
+          <li><a href="/impressum/" hreflang="de">Impressum</a></li>
+          <li><a href="/datenschutz/" hreflang="de">Datenschutz</a></li>
+          <li><a href="/agb/" hreflang="de">AGB</a></li>
+          <li><a href="/nutzungsrichtlinien/" hreflang="de">Nutzungsrichtlinien</a></li>
+        </ul>
       </nav>
-      <p class="footer-copyright small muted">
-        © <span id="yr">2026</span> VisualPrompt
-      </p>
     </div>
-  </footer>
-
-  <script>
-    document.getElementById('yr').textContent = new Date().getFullYear();
-  </script>
+  </div>
+</footer>
 </body>
 </html>

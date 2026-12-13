@@ -1,0 +1,191 @@
+/* VisualPrompt "On set": shared tokens for every page of the site.
+   Copied from the app (demo/src/ui/base.css) and the "VisualPrompt On set" design system.
+   Marketing-only additions are marked "site:". Do not invent colours outside this file. */
+
+/* Self-hosted (OFL), latin subset incl. ä ö ü ß § – · ×. Archivo is variable in width and weight:
+   the width axis only works because font-stretch is declared here. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/fonts/archivo-latin-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/inter-latin-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin-var.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Three voices */
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hw: "Archivo", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --hw-stretch: 125%;
+  --title-stretch: 110%;
+  --wordmark-stretch: 112%;
+
+  /* Surfaces: warm graphite, layered by steps and hairlines */
+  --bg: #121110;
+  --panel: #1a1918;
+  --elevated: #24221f;
+  --elevated-2: #2a2724;
+  --matte: #0e0d0c;
+  --border-subtle: #2e2b28;
+  --border-strong: #3d3935;
+  --scrim: rgba(8, 7, 6, 0.72);
+
+  /* Text: 16.4 / 10.8 / 7.1 : 1 on --bg */
+  --text-1: #f2efea;
+  --text-2: #c9c3ba;
+  --text-3: #a39e96;
+  --text-disabled: #6f6a63;
+
+  /* One signal orange: act, live, selected. Text on orange is always --on-accent (6.4:1). */
+  --accent: #ff5f1f;
+  --accent-strong: #ff7a45;
+  --accent-soft: #ffb08c;
+  --on-accent: #170a04;
+  --accent-tint: rgba(255, 95, 31, 0.14);
+  --accent-tint-strong: rgba(255, 95, 31, 0.28);
+  --focus: #ff7a45;
+
+  /* Status: dots, icons, badges, short text only */
+  --success: #4cc38a;
+  --warning: #f5b14c;
+  --warning-tint: rgba(245, 177, 76, 0.14);
+  --danger: #ef5a4f;
+  --danger-text: #ff8a80;
+
+  /* The stage: the one light surface, it belongs to the product picture */
+  --stage: #fffef9;
+  --stage-grid: #f5d3aa;        /* site: grid lines on the cream stage */
+  --stage-ink: #121110;         /* site: focus ring and text on the cream stage (orange on cream is ~2.2:1) */
+
+  /* Radii: small and equal */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 10px;
+  --r-pill: 999px;
+
+  /* App type scale (interface voice) */
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 14px;
+  --fs-xl: 16px;
+  --fs-2xl: 20px;
+  --fs-3xl: 32px;
+
+  /* site: marketing scale */
+  --fs-body: 16px;            /* line-height 26px */
+  --fs-lede: 18px;            /* line-height 28px */
+  --fs-h1: clamp(42px, 5.6vw + 6px, 96px);
+  --fs-h2: clamp(30px, 2vw + 16px, 48px);
+  --fs-h3: 20px;
+
+  /* Space: multiples of 4 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-24: 96px;
+  --s-32: 128px;
+  --gutter: 16px;
+  --page-max: 1200px;
+  --page-pad: clamp(16px, 4vw, 48px);
+  --header-h: 52px;
+
+  /* Keys: lit top edge, shaded bottom edge; pressing sinks them */
+  --shadow-key: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.16);
+  --shadow-key-shoot: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+  --shadow-key-pressed: inset 0 2px 0 rgba(0, 0, 0, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.5);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --press: cubic-bezier(0.3, 0, 0.2, 1);
+  --t-colour: 150ms;
+  --t-press: 90ms;
+
+  --z-header: 30;
+  --z-float: 20;
+}
+
+/* The hardware voice: wide Archivo, tabular figures. For what a camera would print on itself. */
+.hw {
+  font-family: var(--font-hw);
+  font-stretch: var(--hw-stretch);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* The prompt voice: only text the AI reads. */
+.prompt-text {
+  font-family: var(--font-mono);
+}
+
+/* The wordmark: an orange recording light and "VisualPrompt" in wide Archivo. No logo file. */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-hw);
+  font-stretch: var(--wordmark-stretch);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  color: var(--text-1);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark-mark {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-tint);
+  flex-shrink: 0;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

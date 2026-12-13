@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>og.png template</title>
+<!-- Rendered to site/og.png (1200 × 630) by tools/site/render-assets.mjs. Loaded on the local
+     server, so /css, /fonts and /img resolve to site/. -->
+<link rel="stylesheet" href="/css/tokens.css">
+<style>
+  html, body { margin: 0; background: var(--bg); }
+  .og {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text-1);
+    font-family: var(--font-ui);
+  }
+  .og-left {
+    position: absolute;
+    left: 64px;
+    top: 56px;
+    bottom: 56px;
+    width: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .og-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-hw);
+    font-stretch: var(--wordmark-stretch);
+    font-weight: 700;
+    font-size: 30px;
+    letter-spacing: 0.01em;
+  }
+  .og-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 5px var(--accent-tint);
+  }
+  .og-title {
+    margin: 0;
+    font-family: var(--font-hw);
+    font-stretch: var(--title-stretch);
+    font-weight: 600;
+    font-size: 66px;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .og-hw {
+    margin: 0;
+    font-family: var(--font-hw);
+    font-stretch: var(--hw-stretch);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.03em;
+    color: var(--text-3);
+  }
+  .og-right {
+    position: absolute;
+    left: 610px;
+    top: 56px;
+    width: 530px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .og-take { position: relative; }
+  .og-take img { display: block; width: 530px; height: 298px; border-radius: 6px; }
+  .og-br { position: absolute; inset: -9px; }
+  .og-br i { position: absolute; width: 20px; height: 20px; border: 0 solid var(--text-3); }
+  .og-br i:nth-child(1) { left: 0; top: 0; border-left-width: 3px; border-top-width: 3px; }
+  .og-br i:nth-child(2) { right: 0; top: 0; border-right-width: 3px; border-top-width: 3px; }
+  .og-br i:nth-child(3) { left: 0; bottom: 0; border-left-width: 3px; border-bottom-width: 3px; }
+  .og-br i:nth-child(4) { right: 0; bottom: 0; border-right-width: 3px; border-bottom-width: 3px; }
+  .og-cap {
+    margin: 0;
+    font-family: var(--font-hw);
+    font-stretch: var(--hw-stretch);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    color: var(--text-2);
+  }
+  .og-stage { display: flex; gap: 16px; align-items: flex-end; }
+  .og-stage img { display: block; width: 220px; height: 124px; border-radius: 6px; }
+  .og-stage .og-cap { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="og">
+  <div class="og-left">
+    <span class="og-mark"><span class="og-dot"></span>VisualPrompt</span>
+    <p class="og-title">Show the AI what you mean.</p>
+    <p class="og-hw">visualprompt.io · invite-only</p>
+  </div>
+  <div class="og-right">
+    <div class="og-take">
+      <span class="og-br"><i></i><i></i><i></i><i></i></span>
+      <img src="/img/pair-take-1280.webp" width="1280" height="720" alt="">
+    </div>
+    <p class="og-cap">Take 1</p>
+    <div class="og-stage">
+      <img src="/img/pair-stage-1280.webp" width="1280" height="720" alt="">
+      <p class="og-cap">Stage · 15 shapes</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

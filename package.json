@@ -1,0 +1,17 @@
+{
+  "name": "visualprompt-site-tools",
+  "private": true,
+  "description": "Dev tools for the static site in site/: the stage bundle build and the takes pipeline. Nothing here is deployed; GitHub Pages publishes site/ as committed.",
+  "type": "module",
+  "scripts": {
+    "build:stage": "node tools/stage/build.mjs",
+    "serve": "python3 -m http.server 8642 --directory site"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "esbuild": "0.25.12",
+    "html-validate": "^9.7.2",
+    "playwright": "^1.57.0",
+    "three": "0.170.0"
+  }
+}

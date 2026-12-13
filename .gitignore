@@ -1,2 +1,6 @@
 .DS_Store
 Thumbs.db
+node_modules/
+tools/out/
+__pycache__/
+tools/legal/

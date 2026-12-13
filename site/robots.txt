@@ -1,0 +1,5 @@
+# Everything on visualprompt.io may be crawled, including by AI crawlers.
+User-agent: *
+Allow: /
+
+Sitemap: https://visualprompt.io/sitemap.xml

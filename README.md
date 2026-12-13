@@ -8,7 +8,7 @@ Separate private repositories ship the authenticated **web editor** (hosted at *
 
 ## Context for collaborators & autonomous agents
 
-**One-line pitch.** VisualPrompt is a browser scene editor where users compose **3D layout and camera framing** alongside a plain-language brief. That combined intent is treated as the **visual prompt** for downstream generative pipelines (still / video)—reducing ambiguity compared with text-alone spatial descriptions.
+**One-line pitch.** VisualPrompt is a browser scene editor where users compose **3D layout and camera framing** alongside a plain-language brief. That combined intent is treated as the **visual prompt** for downstream image generation (still pictures today), reducing ambiguity compared with text-alone spatial descriptions.
 
 ### Problem orientation
 
@@ -41,23 +41,47 @@ Use **“Spatial prompting”** or **“visual prompt”** consistently in outwa
 
 ✅ High-level README / DNS notes meant for engineers and tooling.
 
-❌ Vite bundles, Three.js editor code, Supabase schemas, CI for the SPA—those live elsewhere.
+✅ The hero stage: a deliberately minimal Three.js scene (three blockout objects, one fixed camera, one key) in `src/stage/`, bundled once with esbuild into `site/js/stage.js`. It is the only script built here and the only place Three.js is allowed.
 
-Agents editing this repo should **not** scaffold a full SPA here unless deliberately changing product scope.
+❌ Vite bundles, the editor's Three.js code, Supabase schemas, CI for the SPA: those live elsewhere.
+
+Agents editing this repo should **not** scaffold a full SPA here unless deliberately changing product scope. Keep the hero stage small: if it starts to need editor features, it belongs in the app.
 
 ---
 
 ## Repository layout
 
 ```
-site/
-  index.html       # Landing page markup
-  styles.css       # Page styles (no bundler required)
-  CNAME            # Tells Pages the apex host (must match Pages custom-domain setting)
+site/                      # Published to GitHub Pages exactly as committed (no build on deploy)
+  index.html               # Frontpage (the hero stage block sits between STAGE:BEGIN / STAGE:END)
+  404.html                 # Served by Pages for any missing path (absolute URLs only)
+  impressum/ datenschutz/ agb/ nutzungsrichtlinien/   # Legal pages (German), index.html each
+  impressum.html, datenschutz.html                    # Redirect stubs from the old URLs
+  css/tokens.css           # Design tokens ("On set"): colours, type, spacing, radii
+  css/site.css             # Base, layout, buttons, header, footer, frontpage sections, 404
+  css/legal.css            # Long-form layout for the legal pages
+  css/stage.css            # The hero stage
+  js/site.js               # Small progressive enhancements (plans switch, lens/frame/style keys)
+  js/stage.js              # The hero stage, built from src/stage/ (committed build output)
+  fonts/                   # Self-hosted Archivo, Inter, JetBrains Mono (OFL, see fonts/OFL.txt)
+  img/                     # Section images (WebP/AVIF) and the stage's fallback stills
+  takes/                   # Pre-rendered takes for the hero stage + manifest.json
+  og.png, favicon.*, apple-touch-icon.png, icon-192.png, icon-512.png, site.webmanifest
+  robots.txt, sitemap.xml
+  CNAME                    # Tells Pages the apex host (must match Pages custom-domain setting)
+
+src/stage/                 # Source of site/js/stage.js
+tools/stage/               # Stage build and checks
+tools/takes/               # Takes pipeline (see tools/takes/README.md)
+tools/site/                # Page checks and asset renderers (see below)
+tools/site/partials/       # The shared header and footer markup, copied into every page
+tools/out/                 # Scratch output (gitignored)
 
 .github/workflows/
-  deploy-github-pages.yml   # Publishes `site/` on push to main
+  deploy-github-pages.yml  # Publishes `site/` on push to main
 ```
+
+The header and footer are plain HTML repeated in every page. Their source is `tools/site/partials/`; change it there, copy it into `site/index.html` and `site/404.html`, and re-run `tools/legal/build.py` (it reads the partials) for the legal pages.
 
 ---
 
@@ -66,10 +90,43 @@ site/
 Serve `site/` with any static file server:
 
 ```bash
-cd site && python3 -m http.server 8080
+npm run serve        # python3 -m http.server 8642 --directory site
 ```
 
-Open http://localhost:8080/
+Open http://localhost:8642/
+
+## Build step (hero stage only)
+
+```bash
+npm install
+npm run build:stage  # esbuild: src/stage/ -> site/js/stage.js
+```
+
+Commit `site/js/stage.js` together with the source change. Nothing else is built: Pages publishes `site/` as it is in the repository.
+
+## Checks and generated assets
+
+With the site served locally (`python3 -m http.server 8652 --directory site`):
+
+```bash
+node tools/site/check.mjs            # screenshots at 1440, 1024, 390 and 320 px (with and without JS),
+                                     # console errors, failed or third-party requests, layout shift, axe-core
+node tools/site/interact.mjs         # keyboard pass and the interactive sections
+npx html-validate site/*.html site/*/index.html
+node tools/stage/check-stage.mjs --base http://localhost:8652    # the hero stage in every state
+node tools/stage/check-capture.mjs --base http://localhost:8652  # capture mode: size, layout, same PNG twice
+node tools/site/render-assets.mjs    # og.png (from tools/site/og.html) and the icons
+node tools/site/render-viewfinder.mjs  # the "Change the lens" stills, rendered from src/stage/
+```
+
+Re-run `render-viewfinder.mjs` whenever the stage's look changes, so the viewfinder keeps showing the same stage as the hero.
+
+The legal pages are generated from the partners' documents. Neither the documents nor the generator are kept in this repo, because the generator quotes the documents' unpublished drafts. It lives in `tools/legal/` (git-ignored) and in the partners' private folder:
+
+```bash
+python3 -I tools/legal/build.py --src <folder with the partners' .md files>
+python3 -I tools/legal/check.py --src <same folder>   # the pages say exactly what the documents say
+```
 
 ---
 

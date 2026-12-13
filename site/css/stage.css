@@ -1,0 +1,699 @@
+/* The hero stage (SPEC §5): the camera frame in its matte, the take frame, the dock with the SHOOT
+   key, and the notes under them. Values from tokens.css only. Without JavaScript the still stays,
+   SHOOT is hidden and the take frame shows what SHOOT sends for the default arrangement. */
+
+.stage-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "view" "dock" "take" "notes";
+  align-items: start;
+  gap: var(--s-4);
+}
+
+.stage-block [hidden] {
+  display: none !important;
+}
+
+.js .stage-nojs,
+.no-js .stage-js,
+.no-js .stage-shoot {
+  display: none !important;
+}
+
+.stage-matte--view {
+  grid-area: view;
+}
+
+.stage-dock {
+  grid-area: dock;
+}
+
+.stage-matte--take {
+  grid-area: take;
+}
+
+.stage-notes {
+  grid-area: notes;
+  min-width: 0;
+}
+
+/* 640–1023: the stage full width, the dock and the take under it. */
+@media (min-width: 640px) {
+  .stage-block {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "view view" "dock take" "notes notes";
+  }
+}
+
+/* 1024 and up: stage and take side by side as equal boxes, the dock under both. */
+@media (min-width: 1024px) {
+  .stage-block {
+    grid-template-areas: "view take" "dock dock" "notes notes";
+    gap: var(--s-4) var(--s-6);
+  }
+
+  /* Room for the thumbnails under both frames, so the two mattes stay the same height. */
+  .stage-slate {
+    min-height: 60px;
+    padding-bottom: var(--s-2);
+  }
+}
+
+/* ---- The matte and the camera frame (the app's viewport: matte, brackets, readout) ---- */
+
+.stage-matte {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: var(--s-5) var(--s-5) 0;
+  background: var(--matte);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+}
+
+.stage-frame {
+  position: relative;
+}
+
+.stage-view {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--stage);
+  /* An empty stage scrolls the page; the props' handles take the drag. */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stage-still,
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.stage-canvas {
+  visibility: hidden;
+  touch-action: pan-y;
+}
+
+.stage-view.is-live .stage-canvas {
+  visibility: visible;
+}
+
+.stage-view.is-live .stage-still,
+.stage-view:not(.is-live) .stage-tags,
+.stage-view:not(.is-live) .stage-handles,
+.stage-view:not(.is-live) .stage-hint {
+  visibility: hidden;
+}
+
+.stage-corners {
+  position: absolute;
+  inset: -7px;
+  pointer-events: none;
+}
+
+.stage-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid var(--text-3);
+}
+
+.stage-corner--tl {
+  left: 0;
+  top: 0;
+  border-left-width: 2px;
+  border-top-width: 2px;
+}
+
+.stage-corner--tr {
+  right: 0;
+  top: 0;
+  border-right-width: 2px;
+  border-top-width: 2px;
+}
+
+.stage-corner--bl {
+  left: 0;
+  bottom: 0;
+  border-left-width: 2px;
+  border-bottom-width: 2px;
+}
+
+.stage-corner--br {
+  right: 0;
+  bottom: 0;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+
+/* Under each frame: the readout, or the take's caption and thumbnails. Same height in both mattes. */
+.stage-slate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-2) 0 var(--s-3);
+}
+
+.stage-readout,
+.stage-take-title {
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+
+.stage-take-title {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+/* ---- On the stage: handles, tags, hint, flash ---- */
+
+.stage-handles,
+.stage-tags {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stage-hit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+
+.stage-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 var(--s-2);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--stage-ink);
+  color: var(--text-1);
+  font-family: var(--font-hw);
+  font-stretch: var(--hw-stretch);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  transition: background-color var(--t-colour), color var(--t-colour);
+}
+
+/* The tag is the handle: a 44 px target around the small label. */
+.stage-tag::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
+.stage-tag:hover {
+  background: var(--elevated-2);
+}
+
+.stage-tag.is-selected {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.stage-tag:focus-visible {
+  outline: 2px solid var(--stage-ink);
+  outline-offset: 2px;
+}
+
+/* Focused by a press of the mouse, pen or finger (so the arrow keys work next): no keyboard ring. */
+.stage-tag.is-pointer-focus:focus-visible {
+  outline: none;
+}
+
+.stage-view.is-dragging,
+.stage-view.is-dragging .stage-hit,
+.stage-view.is-dragging .stage-tag {
+  cursor: grabbing;
+}
+
+.stage-hint {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  margin: 0;
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-sm);
+  background: var(--stage-ink);
+  color: var(--text-1);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.stage-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--stage);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage-flash.is-on {
+  animation: stage-flash 140ms linear;
+}
+
+@keyframes stage-flash {
+  from {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* No WebGL: the still stays, with a line saying so. */
+.stage-nogl {
+  position: absolute;
+  left: var(--s-2);
+  bottom: var(--s-2);
+  max-width: calc(100% - 2 * var(--s-2));
+  margin: 0;
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-sm);
+  background: var(--stage-ink);
+  color: var(--text-1);
+  font-size: var(--fs-sm);
+  line-height: 16px;
+}
+
+/* ---- The take frame ---- */
+
+.stage-take-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.stage-take-media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.stage-take-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  padding: var(--s-4);
+  text-align: center;
+}
+
+.stage-take-empty p {
+  margin: 0;
+}
+
+.stage-take-n {
+  font-size: var(--fs-lg);
+  line-height: 20px;
+  color: var(--text-2);
+}
+
+.stage-take-press {
+  font-size: var(--fs-lg);
+  line-height: 20px;
+  color: var(--text-3);
+}
+
+.stage-take-empty .stage-take-note {
+  max-width: 44ch;
+  margin-top: var(--s-3);
+  font-size: var(--fs-sm);
+  line-height: 18px;
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+
+.stage-thumbs {
+  display: flex;
+  gap: var(--s-2);
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.stage-thumb {
+  display: block;
+  width: 78px;
+  height: 44px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  background: var(--panel);
+  cursor: pointer;
+  transition: border-color var(--t-colour);
+}
+
+.stage-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stage-thumb:hover {
+  border-color: var(--text-3);
+}
+
+.stage-thumb[aria-pressed="true"] {
+  border: 2px solid var(--text-1);
+}
+
+/* ---- The dock: the shot, the style, SHOOT ---- */
+
+.stage-dock {
+  container-type: inline-size;
+  min-width: 0;
+  padding: var(--s-4);
+  background: var(--panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+}
+
+.stage-dock-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s-3) var(--s-4);
+}
+
+.stage-shot-block {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.stage-style {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.stage-label {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--text-2);
+}
+
+.stage-label-sub {
+  font-weight: 400;
+  color: var(--text-3);
+}
+
+.stage-shot,
+.stage-chip {
+  display: flex;
+  align-items: center;
+  min-height: 62px;
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--text-1);
+  font-size: var(--fs-md);
+  line-height: 20px;
+}
+
+/* The app's SHOOT key (demo/src/ui/editor.css .shoot-btn): 188 × 82, a physical key. */
+.stage-shoot {
+  position: relative;
+  display: flex;
+  flex: 0 0 188px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--s-1);
+  width: 188px;
+  height: 82px;
+  padding: 0 var(--s-4);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-key-shoot);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    background-color var(--t-colour),
+    transform var(--t-press) var(--press),
+    box-shadow var(--t-press) var(--press);
+}
+
+/* Hover only where there is a real pointer: on touch screens a tap would leave it stuck. */
+@media (hover: hover) {
+  .stage-shoot:hover {
+    background: var(--accent-strong);
+  }
+}
+
+.stage-shoot:active:not([aria-disabled="true"]) {
+  transform: scale(0.97);
+  box-shadow: var(--shadow-key-pressed);
+}
+
+.stage-shoot:focus-visible {
+  outline: 2px solid var(--text-1);
+  outline-offset: 3px;
+}
+
+/* Rolling: the key turns into the take's progress bar. */
+.stage-shoot.is-rolling,
+.stage-shoot.is-rolling:hover {
+  background: var(--accent-soft);
+  cursor: progress;
+}
+
+.stage-shoot-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.stage-shoot:not(.is-rolling) .stage-shoot-fill {
+  display: none;
+}
+
+.stage-shoot-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-family: var(--font-hw);
+  font-stretch: var(--hw-stretch);
+  font-weight: 800;
+  font-size: 21px;
+  line-height: 24px;
+  letter-spacing: 0.05em;
+}
+
+.stage-shoot-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--on-accent);
+}
+
+.stage-shoot.is-rolling .stage-shoot-dot {
+  animation: stage-tally 1.1s steps(2, jump-none) infinite;
+}
+
+@keyframes stage-tally {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.stage-shoot-sub {
+  position: relative;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A narrow dock: the shot on its own line, then the style and a wide SHOOT key. */
+@container (max-width: 559.98px) {
+  .stage-shot-block {
+    flex-basis: 100%;
+  }
+
+  .stage-shoot {
+    flex: 1 1 160px;
+    width: auto;
+  }
+
+  .stage-chip {
+    min-height: 58px;
+  }
+}
+
+/* ---- Notes under the dock: the result of SHOOT ---- */
+
+.stage-notes > :first-child {
+  margin-top: 0;
+}
+
+.stage-sends {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--s-2) var(--s-5);
+  max-width: 760px;
+  margin: 0;
+}
+
+.stage-sends dt {
+  font-family: var(--font-hw);
+  font-stretch: var(--hw-stretch);
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  line-height: 20px;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+
+.stage-sends dd {
+  margin: 0;
+  font-size: var(--fs-lg);
+  line-height: 20px;
+  color: var(--text-1);
+}
+
+.stage-sends dd.prompt-text {
+  font-size: var(--fs-md);
+}
+
+.stage-closing,
+.stage-credit {
+  max-width: 65ch;
+  margin: var(--s-4) 0 0;
+  font-size: var(--fs-lg);
+  line-height: 22px;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+.stage-note {
+  max-width: 65ch;
+  margin: var(--s-1) 0 0;
+  font-size: var(--fs-sm);
+  line-height: 18px;
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+
+@media (max-width: 479.98px) {
+  .stage-sends {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .stage-sends dd + dt {
+    margin-top: var(--s-2);
+  }
+}
+
+/* Phones: the frames and the dock run edge to edge, like the app's viewport. */
+@media (max-width: 639.98px) {
+  .stage-matte,
+  .stage-dock {
+    margin-left: calc(-1 * max(var(--page-pad), env(safe-area-inset-left)));
+    margin-right: calc(-1 * max(var(--page-pad), env(safe-area-inset-right)));
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
+
+  .stage-matte {
+    padding: var(--s-3) max(var(--s-3), env(safe-area-inset-right)) 0 max(var(--s-3), env(safe-area-inset-left));
+  }
+
+  .stage-dock {
+    padding-left: max(var(--s-4), env(safe-area-inset-left));
+    padding-right: max(var(--s-4), env(safe-area-inset-right));
+  }
+
+  .stage-thumb {
+    width: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-tag,
+  .stage-thumb,
+  .stage-shoot {
+    transition: none;
+  }
+
+  .stage-shoot:active:not([aria-disabled="true"]) {
+    transform: none;
+  }
+
+  .stage-shoot.is-rolling .stage-shoot-dot {
+    animation: none;
+  }
+
+  .stage-flash {
+    display: none;
+  }
+}
