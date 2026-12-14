@@ -1,7 +1,7 @@
 // Checks the hero stage on the served page, at four sizes, in every state: idle, dragging, after a
-// drop, keyboard focus and moves, SHOOT before the takes exist (the real, empty manifest) and with
-// takes (a fake manifest and a placeholder picture served by route interception, never written to
-// site/), without JavaScript, without WebGL, under reduced motion, and touch scrolling on phones.
+// drop, keyboard focus and moves, SHOOT without takes (an empty manifest) and with takes (a fake
+// full manifest and a placeholder picture), both served by route interception so the checks don't
+// depend on which takes site/ holds, without JavaScript, without WebGL, under reduced motion, and touch scrolling on phones.
 // Records console problems, failed and third-party requests, layout shift and axe-core results.
 // Usage: serve site/ (python3 -m http.server 8651 --directory site), then
 //   node tools/stage/check-stage.mjs [--base http://localhost:8651] [--sizes 1440,390]
@@ -87,6 +87,8 @@ async function open([w, h], { takes = false, js = true, noWebgl = false, reduced
   if (takes) {
     await ctx.route("**/takes/manifest.json", (r) => r.fulfill({ json: fakeManifest }));
     await ctx.route("**/takes/*.webp", (r) => r.fulfill({ body: placeholder, contentType: "image/png" }));
+  } else {
+    await ctx.route("**/takes/manifest.json", (r) => r.fulfill({ json: { version: 1, takes: {} } }));
   }
   if (noWebgl) {
     await ctx.addInitScript(() => {

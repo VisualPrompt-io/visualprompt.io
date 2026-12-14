@@ -23,6 +23,8 @@ const REVEAL_MARGIN = 16; // px kept between the revealed result and the window'
 const CREDIT = "Shot in advance with VisualPrompt from exactly this stage. Unedited.";
 const NOTE = "Every arrangement of this stage was shot in advance, so SHOOT is instant here. In the app a take takes under a minute.";
 const CLOSING = "This page doesn’t call the AI. In the app, SHOOT turns exactly this into a picture in under a minute.";
+// When only some arrangements have a take, say why this one has none.
+const CLOSING_PARTIAL = "This arrangement wasn’t shot in advance, and this page doesn’t call the AI. In the app, SHOOT turns exactly this into a picture in under a minute.";
 
 /** The manifest's takes, keyed by arrangement id; {} when there are none or it can't be read. */
 export async function loadTakes() {
@@ -217,7 +219,8 @@ export function mountShoot(block, { stage }) {
     setMedia(still);
     setTitle("What SHOOT sends");
     if (thumbs) for (const b of thumbs.querySelectorAll("button")) b.setAttribute("aria-pressed", "false");
-    notes.replaceChildren(sendsList(cells), node("p", "stage-closing", CLOSING));
+    const closing = Object.keys(takes).length > 0 ? CLOSING_PARTIAL : CLOSING;
+    notes.replaceChildren(sendsList(cells), node("p", "stage-closing", closing));
     reveal(keyboard);
   }
 

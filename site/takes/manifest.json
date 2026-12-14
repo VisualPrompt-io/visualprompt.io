@@ -4,6 +4,67 @@
   "style": "photoreal",
   "lens": "35 mm",
   "frame": "16:9",
-  "generatedAt": null,
-  "takes": {}
+  "generatedAt": "2026-12-13T15:52:11.017Z",
+  "takes": {
+    "c0-l1-s3": {
+      "src": "/takes/c0-l1-s3.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "c1-l0-s4": {
+      "src": "/takes/c1-l0-s4.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "c2-l0-s4": {
+      "src": "/takes/c2-l0-s4.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "c3-l0-s4": {
+      "src": "/takes/c3-l0-s4.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "c4-l0-s7": {
+      "src": "/takes/c4-l0-s7.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "c5-l0-s4": {
+      "src": "/takes/c5-l0-s4.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "c6-l0-s4": {
+      "src": "/takes/c6-l0-s4.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "c7-l0-s4": {
+      "src": "/takes/c7-l0-s4.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "c8-l0-s3": {
+      "src": "/takes/c8-l0-s3.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "c8-l0-s4": {
+      "src": "/takes/c8-l0-s4.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "c8-l0-s7": {
+      "src": "/takes/c8-l0-s7.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "c8-l2-s4": {
+      "src": "/takes/c8-l2-s4.webp",
+      "width": 1280,
+      "height": 720
+    }
+  }
 }
